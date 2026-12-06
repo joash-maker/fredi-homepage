@@ -73,7 +73,7 @@ export default async function handler(req, res) {
     const response = await client.messages.create({
       model: "claude-haiku-4-5-20251001",
       max_tokens: 400,
-      system: SYSTEM + (process.env.VERCEL_ENV === "preview" ? "\nThis is a review preview. Use fictional examples only. Never ask for real contact details or say an enquiry was submitted." : "")_PROMPT,
+      system: SYSTEM_PROMPT + (process.env.VERCEL_ENV === "preview" ? "\nThis is a review preview. Use fictional examples only. Never ask for real contact details or say an enquiry was submitted." : ""),
       messages: messages.slice(-18).map(m => ({
         role: m.role,
         content: m.content
