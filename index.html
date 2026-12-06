@@ -342,7 +342,8 @@ body.cf-ready #widgetToggle, body.cf-ready #teaserBubble { display: none !import
 @media (prefers-reduced-motion: reduce){.live-dot{animation:none;}}
 .cf-chat .dots span{background:#C6A46C;}
 @media (max-width: 980px) {
-  .cf-grid { grid-template-columns: 1fr; min-height: auto; gap: 2rem; }
+  .cf-grid { grid-template-columns: minmax(0, 1fr); min-height: auto; gap: 2rem; }
+  .cf-chat, .cf-chat .chat-input input { min-width: 0; }
   .cf-chat { height: auto; display: block; }
   .cf-chat .widget { height: auto; min-height: 400px; max-height: min(620px, 75vh); }
   .cf-grid3 { grid-template-columns: 1fr; }
