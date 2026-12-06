@@ -62,6 +62,7 @@ async function extract(transcript) {
 }
 
 export default async function handler(req, res) {
+  if (process.env.VERCEL_ENV === "preview") return res.status(403).json({ error: "Preview only. No lead was sent." });
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   const body = req.body || {};
@@ -86,7 +87,7 @@ export default async function handler(req, res) {
 
   const { firstName, lastName } = splitName(lead.name);
   const score = found ? leadScore(lead) : "Check transcript";
-  const bookingLink = process.env.BOOKING_LINK || "https://calendar.app.google/9BEVTDBPUjEqcaRdA";
+  const bookingLink = process.env.BOOKING_LINK || "https://www.mediahubink.com/book";
   let saved = false;
 
   try {

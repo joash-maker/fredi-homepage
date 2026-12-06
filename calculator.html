@@ -779,7 +779,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 <div class="hero">
   <p class="hero-eyebrow">Free enquiry calculator for trades businesses</p>
   <h1>How much could <em>missed enquiries</em> be costing your business?</h1>
-  <p class="hero-sub">Three questions. Thirty seconds. Get a simple estimate of the potential value of enquiries that aren't being answered or followed up.</p>
+  <p class="hero-sub">Estimate the potential revenue and gross profit from enquiries you could recover.</p>
 </div>
 
 <!-- CALCULATOR -->
@@ -787,18 +787,18 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
   <!-- STEP 1 -->
   <div class="step-card">
-    <p class="step-label">Question 1 of 3</p>
+    <p class="step-label">Question 1 of 4</p>
     <p class="step-question">How many calls or messages do you miss in a typical week, including people who just don't leave a voicemail?</p>
     <div class="slider-row">
-      <input type="range" id="missed" min="1" max="20" value="5" step="1" aria-label="Number of missed calls or messages per week">
+      <input type="range" id="missed" min="0" max="20" value="5" step="1" aria-label="Number of missed calls or messages per week">
       <div class="slider-value" id="missed-val">5</div>
     </div>
-    <p class="slider-hint">Most trades owners say 1 to 10. Be honest, and count the ones you suspect went quiet too.</p>
+    <p class="slider-hint">Use your own call logs and messages if you have them. The starting numbers are illustrative.</p>
   </div>
 
   <!-- STEP 2 -->
   <div class="step-card">
-    <p class="step-label">Question 2 of 3</p>
+    <p class="step-label">Question 2 of 4</p>
     <p class="step-question">What's a typical job worth to you? Not the big ones, a standard callout or installation.</p>
     <div class="pill-group" id="job-value-group" role="radiogroup" aria-label="Typical job value">
       <button type="button" class="pill" data-value="150" role="radio" aria-checked="false">£150</button>
@@ -812,19 +812,29 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
   <!-- STEP 3 -->
   <div class="step-card">
-    <p class="step-label">Question 3 of 3</p>
-    <p class="step-question">Of those missed enquiries, what percentage do you think go on to book with a competitor instead of waiting?</p>
+    <p class="step-label">Question 3 of 4</p>
+    <p class="step-question">What percentage of those enquiries could realistically become customers if you followed up?</p>
     <div class="slider-row">
-      <input type="range" id="conversion" min="10" max="80" value="40" step="5" aria-label="Percentage of missed enquiries that book with a competitor">
+      <input type="range" id="conversion" min="0" max="100" value="40" step="5" aria-label="Estimated percentage of missed enquiries that could become customers">
       <div class="slider-value" id="conv-val">40%</div>
     </div>
-    <p class="slider-hint">Use your best estimate. This is only used to model the potential opportunity and is not treated as a guaranteed loss rate.</p>
+    <p class="slider-hint">Use your own conversion rate if you know it. This assumes you manage to reach the enquiries you missed.</p>
+  </div>
+
+  <div class="step-card">
+    <p class="step-label">Question 4 of 4</p>
+    <p class="step-question"><label for="margin">What’s your typical gross profit margin?</label></p>
+    <div class="slider-row">
+      <input type="range" id="margin" min="0" max="100" value="50" step="5" aria-describedby="margin-hint">
+      <div class="slider-value" id="margin-val">50%</div>
+    </div>
+    <p class="slider-hint" id="margin-hint">What’s left after the direct cost of the job, as a percentage of what you charge. 50% is just an example.</p>
   </div>
 
   <!-- RESULT -->
   <div class="result-panel" id="result-panel">
     <p class="result-eyebrow">Your estimated enquiry opportunity</p>
-    <p class="result-headline">Based on the assumptions you've entered, your business may be missing approximately</p>
+    <p class="result-headline">Based on your inputs, potential additional revenue is approximately</p>
     <div class="result-number" id="weekly-number" aria-live="polite">£600</div>
     <p class="result-period">per week</p>
 
@@ -839,10 +849,12 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
       </div>
       <div class="result-stat">
         <span class="result-stat-value" id="jobs-stat" aria-live="polite">~8.7</span>
-        <span class="result-stat-label">estimated jobs lost/month</span>
+        <span class="result-stat-label">potential additional jobs/month</span>
       </div>
     </div>
 
+    <p class="result-callout"><strong>Potential additional gross profit: <span id="gross-stat" aria-live="polite">£1,300</span> a month.</strong> Compare this with your subscription, setup and usage charges, not with sales revenue. This isn’t net profit.
+    </p>
     <p class="result-callout">
       This may not be a leads problem. It could be a response problem.<br>
       <strong>Your figures suggest there may already be enquiry opportunities worth investigating.</strong>
@@ -853,7 +865,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
   <!-- WHAT THIS CAN'T TELL YOU + THE AUDIT -->
   <div class="info-panel" id="info-panel">
     <p class="info-panel-title">But this only shows the size of the problem</p>
-    <p>This calculator works from three numbers you gave it. It can't see which enquiries you're actually
+    <p>This calculator works from the numbers you gave it. It can't see which enquiries you're actually
       losing, why they're going unanswered, or where in your process things break down. Missed calls are
       rarely the whole story. Slow follow-up, unclear quoting, or enquiries falling between channels can
       matter just as much.</p>
@@ -895,7 +907,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
   <!-- EMAIL CTA -->
   <div class="cta-card" id="cta-card">
     <p class="cta-title">Ready to find out exactly where it's happening?</p>
-    <p class="cta-sub">The audit gives you a full breakdown and a 30-day action plan. Not ready for that yet? We can just email you the numbers from this calculator instead.</p>
+    <p class="cta-sub">The audit gives you a full breakdown and a 30-day action plan. Not ready for that yet? We can email you the revenue estimate instead. The gross profit comparison stays on this page.</p>
 
     <div id="pre-submit-content">
       <!-- Honeypot: hidden from real users, left blank by them. Bots that auto-fill every
@@ -908,7 +920,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
       </div>
       <div class="cta-buttons">
         <button class="cta-btn" id="cta-audit-btn" onclick="submitLead('audit_request')">Request my £495 audit<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <button class="cta-btn-secondary" id="cta-results-btn" onclick="submitLead('email_results')">Email me my results</button>
+        <button class="cta-btn-secondary" id="cta-results-btn" onclick="submitLead('email_results')">Email my revenue estimate</button>
       </div>
       <p class="email-error" id="email-error" role="alert">Please enter a valid email address.</p>
       <p class="cta-note">No spam. Used only to follow up on what you've asked for, and kept as a record of your enquiry. <a href="https://www.mediahubink.com/privacy" style="color:inherit;text-decoration:underline;">Privacy policy</a></p>
@@ -917,7 +929,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
     <div class="thank-you" id="thank-you">
       <p class="thank-you-icon">&#10003;</p>
-      <p id="thank-you-message"><strong>Got it.</strong> Check your inbox for your numbers.</p>
+      <p id="thank-you-message"><strong>Got it.</strong> We’ve requested your revenue estimate. If it doesn’t arrive, email hello@mediahubink.com.</p>
     </div>
   </div>
 
@@ -974,6 +986,8 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
     var annual = weekly * 52;
     var jobsLostPerMonth = jobsLostPerWeek * 52 / 12;
 
+    var margin = (parseInt(document.getElementById('margin').value, 10) || 0) / 100;
+    document.getElementById('gross-stat').textContent = formatGBP(jobsLostPerWeek * safeJobValue * 52 / 12 * margin);
     document.getElementById('weekly-number').textContent = formatGBP(weekly);
     document.getElementById('monthly-stat').textContent = formatGBP(monthly);
     document.getElementById('annual-stat').textContent = formatGBP(annual);
@@ -987,6 +1001,11 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
   document.getElementById('missed').addEventListener('input', function() {
     document.getElementById('missed-val').textContent = this.value;
+    calc();
+  });
+
+  document.getElementById('margin').addEventListener('input', function() {
+    document.getElementById('margin-val').textContent = this.value + '%';
     calc();
   });
 
@@ -1017,13 +1036,13 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
       'If you want a look at Fredi in the meantime, the demo is at ' +
       '<a href="https://fredi.mediahubink.com" target="_blank" rel="noopener" ' +
       'style="color: var(--amber-dark);">fredi.mediahubink.com</a>.',
-    email_results: '<strong>On its way.</strong> Check your inbox for your numbers. If you\'d rather have ' +
+    email_results: '<strong>Estimate requested.</strong> We’ve requested your revenue estimate. If it doesn’t arrive, email hello@mediahubink.com. If you\'d rather have ' +
       'someone find out exactly where it\'s happening, the £495 audit is one email away.'
   };
 
   var BUTTON_LABELS = {
     audit_request: 'Request my £495 audit',
-    email_results: 'Email me my results'
+    email_results: 'Email my revenue estimate'
   };
 
   // ctaType is 'audit_request' or 'email_results', set by which button was clicked.
@@ -1053,6 +1072,12 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
     emailInput.style.borderColor = '';
     errorEl.classList.remove('visible');
+
+    if (location.hostname.endsWith('.vercel.app')) {
+      errorEl.textContent = 'Preview only. No request or email was sent.';
+      errorEl.classList.add('visible');
+      return;
+    }
 
     var clickedBtn = ctaType === 'audit_request' ? auditBtn : resultsBtn;
     var clickedLabel = BUTTON_LABELS[ctaType];
