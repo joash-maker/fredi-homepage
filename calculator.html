@@ -860,6 +860,8 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
       <strong>Your figures suggest there may already be enquiry opportunities worth investigating.</strong>
       <span class="estimate-note">This is an estimate based on the assumptions you entered, not a guaranteed result.</span>
     </p>
+    <p class="estimate-save"><button class="cta-btn-secondary" type="button" id="save-estimate-btn">Download my estimate</button></p>
+    <p id="estimate-download-status" role="status"></p>
   </div>
 
   <!-- WHAT THIS CAN'T TELL YOU + THE AUDIT -->
@@ -907,7 +909,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
   <!-- EMAIL CTA -->
   <div class="cta-card" id="cta-card">
     <p class="cta-title">Ready to find out exactly where it's happening?</p>
-    <p class="cta-sub">The audit gives you a full breakdown and a 30-day action plan. Not ready for that yet? We can email you the revenue estimate instead. The gross profit comparison stays on this page.</p>
+    <p class="cta-sub">The audit gives you a full breakdown and a 30-day action plan. You can also request an emailed copy of the revenue estimate. Download the full estimate above, including gross profit, without giving us your email address.</p>
 
     <div id="pre-submit-content">
       <!-- Honeypot: hidden from real users, left blank by them. Bots that auto-fill every
@@ -920,7 +922,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
       </div>
       <div class="cta-buttons">
         <button class="cta-btn" id="cta-audit-btn" onclick="submitLead('audit_request')">Request my £495 audit<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <button class="cta-btn-secondary" id="cta-results-btn" onclick="submitLead('email_results')">Email my revenue estimate</button>
+        <button class="cta-btn-secondary" id="cta-results-btn" onclick="submitLead('email_results')">Request an emailed estimate</button>
       </div>
       <p class="email-error" id="email-error" role="alert">Please enter a valid email address.</p>
       <p class="cta-note">No spam. Used only to follow up on what you've asked for, and kept as a record of your enquiry. <a href="https://www.mediahubink.com/privacy" style="color:inherit;text-decoration:underline;">Privacy policy</a></p>
@@ -929,7 +931,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
     <div class="thank-you" id="thank-you">
       <p class="thank-you-icon">&#10003;</p>
-      <p id="thank-you-message"><strong>Got it.</strong> We’ve requested your revenue estimate. If it doesn’t arrive, email hello@mediahubink.com.</p>
+      <p id="thank-you-message" role="status"></p>
     </div>
   </div>
 
@@ -1032,18 +1034,75 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
   }
 
   var THANK_YOU_MESSAGES = {
-    audit_request: '<strong>Got it.</strong> We\'ll be in touch by email shortly to arrange your audit. ' +
-      'If you want a look at Fredi in the meantime, the demo is at ' +
-      '<a href="https://fredi.mediahubink.com" target="_blank" rel="noopener" ' +
-      'style="color: var(--amber-dark);">fredi.mediahubink.com</a>.',
-    email_results: '<strong>Estimate requested.</strong> We’ve requested your revenue estimate. If it doesn’t arrive, email hello@mediahubink.com. If you\'d rather have ' +
-      'someone find out exactly where it\'s happening, the £495 audit is one email away.'
+    audit_request: '<strong>Audit request submitted.</strong> This page can’t confirm delivery. No audit has been booked and no payment has been taken. If you don’t hear from us, email <a href="mailto:hello@mediahubink.com">hello@mediahubink.com</a>.',
+    email_results: '<strong>Email requested.</strong> This page can’t confirm delivery. You can download the full estimate above without waiting.'
   };
 
   var BUTTON_LABELS = {
     audit_request: 'Request my £495 audit',
-    email_results: 'Email my revenue estimate'
+    email_results: 'Request an emailed estimate'
   };
+
+  function estimateReport(inputs, results) {
+    return [
+      'Mediahubink | Missed enquiry estimate',
+      '',
+      'Your assumptions',
+      'Missed enquiries per week: ' + inputs.missed,
+      'Typical job value used: ' + inputs.jobValue,
+      'Potential conversion rate: ' + inputs.conversion + '%',
+      'Estimated gross profit margin: ' + inputs.margin + '%',
+      '',
+      'Estimated opportunity',
+      'Potential additional revenue: ' + results.weekly + ' a week, ' + results.monthly + ' a month, ' + results.annual + ' a year.',
+      'Potential additional jobs per month: ' + results.jobs,
+      'Potential additional gross profit per month: ' + results.gross,
+      '',
+      'Illustration based on your assumptions, not a prediction or guarantee. Gross profit is not net profit. Compare it with any subscription, setup and usage costs.',
+      'mediahubink.com'
+    ].join('\n') + '\n';
+  }
+
+  function downloadEstimate() {
+    calc();
+    var el = function(id){ return document.getElementById(id); };
+    var status = el('estimate-download-status');
+    try {
+      var report = estimateReport({
+        missed: el('missed').value,
+        jobValue: formatGBP(jobValue),
+        conversion: el('conversion').value,
+        margin: el('margin').value
+      }, {
+        weekly: el('weekly-number').textContent,
+        monthly: el('monthly-stat').textContent,
+        annual: el('annual-stat').textContent,
+        jobs: el('jobs-stat').textContent,
+        gross: el('gross-stat').textContent
+      });
+      var url = URL.createObjectURL(new Blob([report], {type: 'text/plain;charset=utf-8'}));
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'mediahubink-enquiry-estimate.txt';
+      document.body.appendChild(link);
+      try { link.click(); }
+      finally {
+        link.remove();
+        // Safari needs the object URL to survive the click.
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+      }
+      status.textContent = 'Your estimate is ready to download.';
+    } catch (err) {
+      status.textContent = 'Could not start the download. You can still copy the figures shown above.';
+    }
+  }
+  document.getElementById('save-estimate-btn').addEventListener('click', downloadEstimate);
+
+  var LEGACY_RANGE_NOTE = 'Email requests currently accept 1 to 20 missed enquiries per week and an estimated conversion rate from 10% to 80%. You can download any estimate above, or email hello@mediahubink.com to request an audit with your figures.';
+  function canSubmitCurrentEstimate(missed, conversion) {
+    return Number.isInteger(missed) && missed >= 1 && missed <= 20 &&
+      Number.isInteger(conversion) && conversion >= 10 && conversion <= 80;
+  }
 
   // ctaType is 'audit_request' or 'email_results', set by which button was clicked.
   async function submitLead(ctaType) {
@@ -1058,6 +1117,14 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
       errorEl.textContent = 'Please enter a valid email address.';
       errorEl.classList.add('visible');
       emailInput.focus();
+      return;
+    }
+
+    var missed = Number(document.getElementById('missed').value);
+    var conversion = Number(document.getElementById('conversion').value);
+    if (!canSubmitCurrentEstimate(missed, conversion)) {
+      errorEl.textContent = LEGACY_RANGE_NOTE;
+      errorEl.classList.add('visible');
       return;
     }
 
@@ -1081,6 +1148,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
     var clickedBtn = ctaType === 'audit_request' ? auditBtn : resultsBtn;
     var clickedLabel = BUTTON_LABELS[ctaType];
+    var resultsWereDisabled = resultsBtn.disabled;
     auditBtn.disabled = true;
     resultsBtn.disabled = true;
     clickedBtn.textContent = 'Sending…';
@@ -1122,18 +1190,21 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
       });
 
-      // A fetch that resolves without throwing means the request reached
-      // Google; we treat that as success for this free-tool purpose only
-      // (see the note above). Genuine failures (offline, DNS, connection
-      // refused) still throw and land in the catch block below.
-      document.getElementById('pre-submit-content').style.display = 'none';
+      // The opaque response cannot confirm delivery. Leave the separate audit
+      // option available after a results request, without sending twice.
+      if (ctaType === 'audit_request') {
+        document.getElementById('pre-submit-content').style.display = 'none';
+      } else {
+        auditBtn.disabled = false;
+      }
+      clickedBtn.textContent = clickedLabel;
       document.getElementById('thank-you-message').innerHTML = THANK_YOU_MESSAGES[ctaType];
       document.getElementById('thank-you').classList.add('visible');
     } catch (err) {
       auditBtn.disabled = false;
-      resultsBtn.disabled = false;
+      resultsBtn.disabled = resultsWereDisabled;
       clickedBtn.textContent = clickedLabel;
-      errorEl.textContent = 'Something went wrong. Please try again or use the live demo instead.';
+      errorEl.textContent = 'Could not confirm the request. You can download your estimate above, or email hello@mediahubink.com for the audit.';
       errorEl.classList.add('visible');
     }
   }

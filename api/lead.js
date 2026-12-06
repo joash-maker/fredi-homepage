@@ -145,7 +145,7 @@ export default async function handler(req, res) {
             <div style="font-family:sans-serif;max-width:580px;margin:0 auto;padding:28px;">
               <h2 style="color:#c9a84c;">Thanks for getting in touch</h2>
               <p>Hi ${esc(firstName) || "there"},</p>
-              <p>Thanks for chatting with Fredi. I'll be in touch within 24 hours to confirm a time.</p>
+              <p>Thanks for chatting with Fredi. If you shared a preferred callback time, I’ll confirm what’s possible rather than treating it as booked.</p>
               <p>If you'd rather pick a slot now, you can book a free 20-minute call here:</p>
               <p><a href="${bookingLink}" style="color:#c9a84c;">${bookingLink}</a></p>
               <p>Best,<br>Joash<br><span style="color:#999;font-size:13px;">Mediahubink · mediahubink.com</span></p>
