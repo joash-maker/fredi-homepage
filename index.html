@@ -714,7 +714,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
           messages.push({role:"assistant",content:data.reply});addMsg(data.reply,"bot");resetNudge();
           if(data.leadCaptured&&!leadCaptured){leadCaptured=true;showLeadBanner();try{gtag("event","qualify_lead",{method:"fredi_page_chat"});}catch(e){}}
           if(leadCaptured||userHasContact()){leadPending=true;scheduleSave(leadCaptured?20000:45000);}
-        }else{addMsg("Something went wrong. Please email hello@mediahubink.com and Joash will be in touch within 24 hours.","bot");}
+        }else{addMsg("Something went wrong. Please email hello@mediahubink.com to reach the team.","bot");}
       }catch(e){hideTyping();addMsg("Something went wrong. Please email hello@mediahubink.com.","bot");}
       isTyping=false;chatInput.disabled=false;sendBtn.disabled=false;
       if(!isNudge){try{chatInput.focus();}catch(e){}}

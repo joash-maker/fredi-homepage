@@ -89,10 +89,9 @@ export default async function handler(req, res) {
     let reply = response.content[0]?.text || "";
     // House style: no em or en dashes. Ranges become "to", other dashes become commas.
     reply = reply.replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1 to $2").replace(/\s*[\u2013\u2014]\s*/g, ", ");
-    reply = avoidCallbackPromises(reply);
     const preview = process.env.VERCEL_ENV === "preview";
     const leadCaptured = !preview && reply.includes("[LEAD_CAPTURED]");
-    if (preview) reply = reply.replaceAll("[LEAD_CAPTURED]", "").trim();
+    reply = avoidCallbackPromises(reply.replaceAll("[LEAD_CAPTURED]", "").trim());
 
     return res.status(200).json({ reply, leadCaptured });
 
