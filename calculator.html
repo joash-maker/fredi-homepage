@@ -1098,10 +1098,10 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
   }
   document.getElementById('save-estimate-btn').addEventListener('click', downloadEstimate);
 
-  var LEGACY_RANGE_NOTE = 'Email requests currently accept 1 to 20 missed enquiries per week and an estimated conversion rate from 10% to 80%. You can download any estimate above, or email hello@mediahubink.com to request an audit with your figures.';
+  var RANGE_NOTE = 'Use 0 to 20 missed enquiries and a conversion rate from 0% to 100%. You can also download your estimate or email hello@mediahubink.com about the audit.';
   function canSubmitCurrentEstimate(missed, conversion) {
-    return Number.isInteger(missed) && missed >= 1 && missed <= 20 &&
-      Number.isInteger(conversion) && conversion >= 10 && conversion <= 80;
+    return Number.isInteger(missed) && missed >= 0 && missed <= 20 &&
+      Number.isInteger(conversion) && conversion >= 0 && conversion <= 100;
   }
 
   // ctaType is 'audit_request' or 'email_results', set by which button was clicked.
@@ -1123,7 +1123,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
     var missed = Number(document.getElementById('missed').value);
     var conversion = Number(document.getElementById('conversion').value);
     if (!canSubmitCurrentEstimate(missed, conversion)) {
-      errorEl.textContent = LEGACY_RANGE_NOTE;
+      errorEl.textContent = RANGE_NOTE;
       errorEl.classList.add('visible');
       return;
     }
