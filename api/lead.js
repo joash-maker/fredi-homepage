@@ -62,6 +62,7 @@ async function extract(transcript) {
 }
 
 export default async function handler(req, res) {
+  if (process.env.VERCEL_ENV === "preview") return res.status(403).json({ error: "Preview only. No lead was sent." });
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   const body = req.body || {};
@@ -86,7 +87,7 @@ export default async function handler(req, res) {
 
   const { firstName, lastName } = splitName(lead.name);
   const score = found ? leadScore(lead) : "Check transcript";
-  const bookingLink = process.env.BOOKING_LINK || "https://calendar.app.google/9BEVTDBPUjEqcaRdA";
+  const bookingLink = process.env.BOOKING_LINK || "https://www.mediahubink.com/book";
   let saved = false;
 
   try {
@@ -144,7 +145,7 @@ export default async function handler(req, res) {
             <div style="font-family:sans-serif;max-width:580px;margin:0 auto;padding:28px;">
               <h2 style="color:#c9a84c;">Thanks for getting in touch</h2>
               <p>Hi ${esc(firstName) || "there"},</p>
-              <p>Thanks for chatting with Fredi. I'll be in touch within 24 hours to confirm a time.</p>
+              <p>Thanks for chatting with Fredi. If you shared a preferred callback time, I’ll confirm what’s possible rather than treating it as booked.</p>
               <p>If you'd rather pick a slot now, you can book a free 20-minute call here:</p>
               <p><a href="${bookingLink}" style="color:#c9a84c;">${bookingLink}</a></p>
               <p>Best,<br>Joash<br><span style="color:#999;font-size:13px;">Mediahubink · mediahubink.com</span></p>
