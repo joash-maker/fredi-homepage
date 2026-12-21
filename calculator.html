@@ -874,7 +874,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
     <hr class="info-panel-divider">
 
-    <p class="audit-subtitle">The £495 Missed Enquiry Revenue Audit</p>
+    <p class="audit-subtitle" id="enquiry-audit" style="scroll-margin-top:5rem">The £495 Missed Enquiry Revenue Audit</p>
     <p>A proper look at where enquiries actually go missing in your business, and what to do about it. We
       review:</p>
     <ul class="audit-list">
@@ -1217,6 +1217,14 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
   }
 
   updateDisplayedValues();
+  function openAuditDetails() {
+    if (location.hash !== '#enquiry-audit') return;
+    document.getElementById('info-panel').classList.add('visible');
+    document.getElementById('cta-card').classList.add('visible');
+    document.getElementById('enquiry-audit').scrollIntoView();
+  }
+  openAuditDetails();
+  window.addEventListener('hashchange', openAuditDetails);
 </script>
 <script>
 (function(){

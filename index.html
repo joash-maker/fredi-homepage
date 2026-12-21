@@ -415,14 +415,8 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
     <div class="cf-grid">
       <div class="cf-copy">
         <div class="eyebrow">Live demo · no sign-up</div>
-        <h1>Fredi.<br>Try it <em>right here.</em></h1>
-        <p class="cf-why">Fredi exists so your evenings are yours again, whether that's the bedtime story or just sitting down for your tea.</p>
-        <p class="hero-sub">Tell Fredi what you do, then message it the way one of your customers would. <strong>Use fictional details.</strong> This shows how a configured assistant could handle a typical enquiry, not a live booking.</p>
-        <ol class="cf-steps">
-          <li><span>1</span>Pick your type of business, or just say what you do.</li>
-          <li><span>2</span>Ask it something a customer would ask.</li>
-          <li><span>3</span>See how it answers, qualifies and captures the details.</li>
-        </ol>
+        <h1>See how Fredi handles <em>a website enquiry.</em></h1>
+        <p class="hero-sub">Try the chat as a customer. Pick a sample question or type one for your business, then see how Fredi collects the details for someone to follow up.</p>
         <div class="hero-actions">
           <button id="openDemoBtn" class="btn-primary cf-start" type="button">Try Fredi<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
           <a class="btn-ghost" href="https://www.mediahubink.com/book" target="_blank" rel="noopener noreferrer">Book a call with Joash</a>
@@ -430,7 +424,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
         <div class="trust-note">From &pound;397/month &bull; Launch timing agreed with you &bull; Built and run from Wakefield</div>
         <p class="cf-archer">Prefer they call instead? <a href="https://voice-demo.mediahubink.com" target="_blank" rel="noopener">Hear Archer, Fredi's voice counterpart</a></p>
       </div>
-      <div class="cf-chat" id="heroChatSlot" aria-label="Live Fredi demo chat"></div>
+      <div><p class="cf-small">Demo only. Use fictional details. No live bookings are made.</p><div class="cf-chat" id="heroChatSlot" aria-label="Live Fredi demo chat"></div></div>
     </div>
   </section>
 
@@ -501,7 +495,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
       <div class="cta-panel">
         <div class="eyebrow">Next step</div>
         <h2>See it built for <em>your</em> business.</h2>
-        <p>A free 20-minute call with Joash: where your enquiries slip through, and what Fredi would look like on your website. No obligation.</p>
+        <p>Bring an enquiry that regularly gets held up. In a free 20-minute call, I’ll help you work out whether Fredi could handle it and give you a little more of your evening back.</p>
         <div class="cta-actions">
           <a href="https://www.mediahubink.com/book" target="_blank" rel="noopener noreferrer" class="btn-gold">Book a call with Joash<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           <a href="https://www.mediahubink.com/demos" class="btn-ghost">See all live demos</a>
@@ -591,18 +585,9 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
     /* ── Scenario chips: one tap puts the visitor inside a live conversation ── */
     const SCENARIOS=[
-      {
-        label:"I run a dental practice",
-        reply:"Patients ring after hours, get voicemail, and book with whoever answers first. I reply the moment they enquire, take their details, and flag the urgent ones. Want to see what that looks like? Message me like a patient enquiring at 9pm."
-      },
-      {
-        label:"I'm in the trades",
-        reply:"You're on the tools all day, so enquiries pile up unanswered. I reply instantly, ask the right questions about the job, and log everything to a sheet you check at knock-off. Try me. Message me like a customer with a leaking tap."
-      },
-      {
-        label:"I manage a gym",
-        reply:"Most membership enquiries come in the evening when your front desk has gone home. I answer straight away, capture their goals and contact details, and your team follows up warm the next morning. Message me like someone asking about joining."
-      }
+      {label:"Can I get a boiler quote?", reply:"Of course. Are you replacing an existing boiler or looking for a new installation? A fictional postcode will help me put the enquiry together for the team."},
+      {label:"Can I try a gym class?", reply:"What kind of class would you like to try, and what day suits you? I can put a trial request together for the gym team to confirm."},
+      {label:"Do you have a table for six?", reply:"Which date and time do you have in mind? I can take a request for six and pass it to the restaurant team to check availability."}
     ];
 
     function esc(s=""){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
@@ -675,7 +660,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
       nudgeTimer=setTimeout(()=>{if(nudgeCount<1&&messages.length>0&&!leadCaptured&&!/calendar\.app\.google/.test((messages[messages.length-1]||{}).content||"")){nudgeCount++;sendMessage("[NUDGE]");}},90000);
     }
 
-    const GREETING="Hi, I'm Fredi, Mediahubink's AI assistant 👋 Want to see how I'd handle enquiries for your kind of business? Pick one below, or just tell me what you do.";
+    const GREETING="Hi, I’m Fredi. Choose a customer question to try, or tell me what your business does and ask me one of your own. Please use fictional details.";
 
     function startConversation(){
       showTyping();
