@@ -459,6 +459,42 @@ a:has(> .btn-ico),button:has(> .btn-ico){display:inline-flex !important;align-it
 a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 @media (prefers-reduced-motion: reduce){.btn-ico{transition:none;}}
 .cf-why{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.45;color:var(--gold-light);margin:0 0 .9rem;max-width:34rem;}
+
+/* Keep gold for the product and primary actions; let supporting detail recede. */
+:root { --line: rgba(247,245,241,.17); --line-soft: rgba(247,245,241,.10); }
+.eyebrow, .tag, .cf-why, .cf-card-label, .cf-head, .cf-plan-name,
+.eod-text strong, .quote-block cite, .result-n, .compare-table th { color: var(--text); }
+.eyebrow::before, .tag::before, .f-cell::before { background: #7d7972; }
+.preview-kicker, .tick, .step-num, .f-num, .cf-steps span {
+  color: var(--text); background: rgba(247,245,241,.05); border-color: var(--line);
+}
+.step-cell:hover, .f-cell:hover, .step-cell:hover .step-num,
+.eod-strip, .quote-block, .pricing-intro { background: rgba(247,245,241,.04); border-color: var(--line); }
+.cf-av { background: #ddd8d0; color: var(--ink); }
+.cf-alert-head, .cf-head { background: rgba(247,245,241,.06); }
+.cf-alert dl div, .cf-row { border-bottom-color: var(--line-soft); }
+.cf-bubble.user { background: #ded9d1; color: #262422; }
+.cf-bubble.user .cf-time { color: #514e4a; opacity: 1; }
+.cfa-ready .cf-card.is-on { border-color: rgba(247,245,241,.31); box-shadow: none; }
+.cfa-typing i { background: #b8b3ac; }
+.cf-plan-plus, .p-card.featured { border-color: rgba(247,245,241,.29); background: #202122; }
+.p-badge { background: #ded9d1; color: var(--ink); }
+.p-features li::before, .compare-table .ck { color: var(--text); }
+.btn-primary,.nav-cta,.p-cta-gold,.cta-btn,.btn-gold {
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+.btn-primary:hover,.nav-cta:hover,.p-cta-gold:hover,.cta-btn:hover,.btn-gold:hover {
+  box-shadow: 0 7px 16px rgba(0,0,0,.24);
+}
+.btn-ghost,.p-cta-ghost,.p-cta-archer,.nav-fredi,.cta-btn-secondary,.nav-back {
+  color: var(--text) !important; border-color: rgba(247,245,241,.27) !important;
+  background: rgba(247,245,241,.035) !important;
+}
+.btn-ghost:hover,.p-cta-ghost:hover,.p-cta-archer:hover,.nav-fredi:hover,
+.cta-btn-secondary:hover,.nav-back:hover {
+  color: var(--text) !important; border-color: rgba(247,245,241,.5) !important;
+  background: rgba(247,245,241,.08) !important;
+}
 </style>
 </head>
 <body>
