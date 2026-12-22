@@ -801,9 +801,9 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
     <p class="step-label">Question 2 of 4</p>
     <p class="step-question">What's a typical job worth to you? Not the big ones, a standard callout or installation.</p>
     <div class="pill-group" id="job-value-group" role="radiogroup" aria-label="Typical job value">
-      <button type="button" class="pill" data-value="150" role="radio" aria-checked="false">£150</button>
+      <button type="button" class="pill active" data-value="150" role="radio" aria-checked="true">£150</button>
       <button type="button" class="pill" data-value="250" role="radio" aria-checked="false">£250</button>
-      <button type="button" class="pill active" data-value="300" role="radio" aria-checked="true">£300</button>
+      <button type="button" class="pill" data-value="300" role="radio" aria-checked="false">£300</button>
       <button type="button" class="pill" data-value="500" role="radio" aria-checked="false">£500</button>
       <button type="button" class="pill" data-value="750" role="radio" aria-checked="false">£750</button>
       <button type="button" class="pill" data-value="1000" role="radio" aria-checked="false">£1,000+</button>
@@ -815,8 +815,8 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
     <p class="step-label">Question 3 of 4</p>
     <p class="step-question">What percentage of those enquiries could realistically become customers if you followed up?</p>
     <div class="slider-row">
-      <input type="range" id="conversion" min="0" max="100" value="40" step="5" aria-label="Estimated percentage of missed enquiries that could become customers">
-      <div class="slider-value" id="conv-val">40%</div>
+      <input type="range" id="conversion" min="0" max="100" value="30" step="5" aria-label="Estimated percentage of missed enquiries that could become customers">
+      <div class="slider-value" id="conv-val">30%</div>
     </div>
     <p class="slider-hint">Use your own conversion rate if you know it. This assumes you manage to reach the enquiries you missed.</p>
   </div>
@@ -825,35 +825,37 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
     <p class="step-label">Question 4 of 4</p>
     <p class="step-question"><label for="margin">What’s your typical gross profit margin?</label></p>
     <div class="slider-row">
-      <input type="range" id="margin" min="0" max="100" value="50" step="5" aria-describedby="margin-hint">
-      <div class="slider-value" id="margin-val">50%</div>
+      <input type="range" id="margin" min="0" max="100" value="60" step="5" aria-describedby="margin-hint">
+      <div class="slider-value" id="margin-val">60%</div>
     </div>
-    <p class="slider-hint" id="margin-hint">What’s left after the direct cost of the job, as a percentage of what you charge. 50% is just an example.</p>
+    <p class="slider-hint" id="margin-hint">What’s left after the direct cost of the job, as a percentage of what you charge. 60% is just an example.</p>
   </div>
 
   <!-- RESULT -->
   <div class="result-panel" id="result-panel">
     <p class="result-eyebrow">Your estimated enquiry opportunity</p>
     <p class="result-headline">Based on your inputs, potential additional revenue is approximately</p>
-    <div class="result-number" id="weekly-number" aria-live="polite">£600</div>
+    <div class="result-number" id="weekly-number" aria-live="polite">£225</div>
     <p class="result-period">per week</p>
 
     <div class="result-stats">
       <div class="result-stat">
-        <span class="result-stat-value" id="monthly-stat" aria-live="polite">£2,600</span>
+        <span class="result-stat-value" id="monthly-stat" aria-live="polite">£975</span>
         <span class="result-stat-label">per month</span>
       </div>
       <div class="result-stat">
-        <span class="result-stat-value" id="annual-stat" aria-live="polite">£31,200</span>
+        <span class="result-stat-value" id="annual-stat" aria-live="polite">£11,700</span>
         <span class="result-stat-label">per year</span>
       </div>
       <div class="result-stat">
-        <span class="result-stat-value" id="jobs-stat" aria-live="polite">~8.7</span>
+        <span class="result-stat-value" id="jobs-stat" aria-live="polite">~6.5</span>
         <span class="result-stat-label">potential additional jobs/month</span>
       </div>
     </div>
 
-    <p class="result-callout"><strong>Potential additional gross profit: <span id="gross-stat" aria-live="polite">£1,300</span> a month.</strong> Compare this with your subscription, setup and usage charges, not with sales revenue. This isn’t net profit.
+    <p class="result-callout"><strong>Potential additional gross profit: <span id="gross-stat" aria-live="polite">£585</span> a month.</strong> Compare this with your subscription, setup and usage charges, not with sales revenue. This isn’t net profit.
+    </p>
+    <p class="result-callout"><strong><span id="need-stat" aria-live="polite">2 extra jobs</span> a month would cover the £149 Archer Phone subscription.</strong> That excludes the £99 setup fee, extra minutes and other costs.
     </p>
     <p class="result-callout">
       This may not be a leads problem. It could be a response problem.<br>
@@ -956,7 +958,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 </footer>
 
 <script>
-  var jobValue = 300;
+  var jobValue = 150;
   var PAGE_LOADED_AT = Date.now(); // sent with the payload for a lightweight server-side anti-bot timing check
 
   // Formats a number as UK currency, e.g. 1200 -> "£1,200". Handles negatives as "-£120".
@@ -990,6 +992,9 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
     var margin = (parseInt(document.getElementById('margin').value, 10) || 0) / 100;
     document.getElementById('gross-stat').textContent = formatGBP(jobsLostPerWeek * safeJobValue * 52 / 12 * margin);
+    var profitPerJob = safeJobValue * margin;
+    var needed = profitPerJob > 0 ? Math.ceil(149 / profitPerJob) : 0;
+    document.getElementById('need-stat').textContent = needed ? needed + (needed === 1 ? ' extra job' : ' extra jobs') : 'Set a margin above 0% to see how many extra jobs';
     document.getElementById('weekly-number').textContent = formatGBP(weekly);
     document.getElementById('monthly-stat').textContent = formatGBP(monthly);
     document.getElementById('annual-stat').textContent = formatGBP(annual);

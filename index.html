@@ -296,7 +296,7 @@ body.cf-ready #widgetToggle, body.cf-ready #teaserBubble { display: none !import
 .cf-row:last-child { border-bottom: none; }
 .cf-head { color: var(--gold); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(198,164,108,0.05); }
 .cf-new { color: var(--text); background: rgba(74,222,128,0.06); }
-.cf-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.6rem 0 1rem; }
+.cf-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 1.6rem 0 1rem; }
 .cf-plan { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; background: var(--panel); }
 .cf-plan-plus { border-color: rgba(198,164,108,0.4); background: linear-gradient(135deg, rgba(198,164,108,0.07), var(--panel)); }
 .cf-plan-name { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
@@ -514,7 +514,7 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
           <button id="openDemoBtn" class="btn-primary cf-start" type="button">Try Fredi<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
           <a class="btn-ghost" href="https://www.mediahubink.com/book" target="_blank" rel="noopener noreferrer">Book a call with Joash</a>
         </div>
-        <div class="trust-note">From &pound;397/month &bull; Launch timing agreed with you &bull; Built and run from Wakefield</div>
+        <div class="trust-note">From &pound;149/month &bull; Launch timing agreed with you &bull; Built and run from Wakefield</div>
         <p class="cf-archer">Prefer they call instead? <a href="https://voice-demo.mediahubink.com" target="_blank" rel="noopener">Hear Archer, Fredi's voice counterpart</a></p>
       </div>
       <div><p class="cf-small">Demo only. Use fictional details. No live bookings are made.</p><div class="cf-chat" id="heroChatSlot" aria-label="Live Fredi demo chat"></div></div>
@@ -565,9 +565,14 @@ a:hover > .btn-ico,button:hover > .btn-ico{transform:translateX(3px);}
 
   <section class="section cf-price reveal" id="pricing">
     <div class="section-inner">
-      <div class="tag">Two ways to start</div>
+      <div class="tag">Three ways to start</div>
       <h2>Simple, monthly, <em>no lock-in.</em></h2>
       <div class="cf-plans">
+        <div class="cf-plan">
+          <div class="cf-plan-name">Archer Phone</div>
+          <div class="cf-plan-price">&pound;149<span>/month · &pound;99 setup</span></div>
+          <p>For sole traders who only need calls answered. Archer uses a standard trades script and emails you every lead. Includes 150 voice minutes a month, then 40p a minute.</p>
+        </div>
         <div class="cf-plan">
           <div class="cf-plan-name">Fredi Capture</div>
           <div class="cf-plan-price">&pound;397<span>/month · no setup fee</span></div>
